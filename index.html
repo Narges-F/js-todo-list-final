@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>To do List</title>
+
+  <style>
+    /* بکگراند کل صفحه */
+    body {
+      background-color: #7f9fe0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* کادر اصلی */
+    .container {
+      background-color: #1e53bf;
+      width: 450px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.377);
+      color: white; /* فقط برای خوانایی متن */
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    /* ردیف اضافه کردن تسک */
+    .add-todo {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .add-todo input {
+      flex: 1;
+      padding: 8px;
+    }
+
+    .add-todo button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* دکمه‌های فیلتر */
+    .filters {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .filters button {
+      margin: 3px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #f7f7f7;
+      color: black;
+      padding: 8px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      background-color: #c8f7c5;
+    }
+
+    /* دکمه اضافه کردن */
+    .btn-add {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .btn-add:hover {
+      background-color: #45a049;
+    }
+
+    /* دکمه‌های فیلتر */
+    .btn-filter {
+      background-color: #e0e0e0b2;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .btn-filter:hover {
+      background-color: #cfcfcf;
+    }
+
+    /* دکمه حذف (خطر) */
+    .btn-danger {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .btn-danger:hover {
+      background-color: #c0392b;
+    }
+
+    /* دارک مود */
+    body.dark {
+      background-color: #1e1e1e;
+      color: white;
+    }
+
+    body.dark .container {
+      background-color: #2c2c2c;
+    }
+
+    body.dark li {
+      background-color: #3a3a3a;
+      color: white;
+    }
+
+    body.dark input {
+      background-color: #444;
+      color: white;
+      border: 1px solid #666;
+    }
+
+    /* فقط دکمه‌های فیلتر در دارک مود تغییر کنن */
+    body.dark .btn-filter {
+      background-color: #555;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <button id="darkModeBtn" class="btn-filter">🌙 دارک مود</button>
+
+    <h1>To do List</h1>
+
+    <!-- input و دکمه کنار هم -->
+    <div class="add-todo">
+      <input type="text" id="todoInput" placeholder="کار جدید بنویس">
+      <button id="addBtn" class="btn-add">اضافه کن</button>
+    </div>
+
+    <!-- فیلترها -->
+    <div class="filters">
+      <button id="allBtn" class="btn-filter">همه</button>
+      <button id="activeBtn" class="btn-filter">انجام نشده</button>
+      <button id="completedBtn" class="btn-filter">انجام شده</button>
+      <button id="clearCompletedBtn" class="btn-filter btn-danger">
+        حذف انجام‌شده‌ها
+      </button>
+    </div>
+
+    <!-- آمار و لیست -->
+    <p id="stats"></p>
+    <ul id="todoList"></ul>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
